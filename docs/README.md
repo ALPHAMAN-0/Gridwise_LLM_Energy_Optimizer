@@ -1,30 +1,33 @@
-# GridWise LLM Energy Optimizer: documentation index
+# GridWise LLM Energy Optimizer: documentation
 
-This folder holds the design documentation for the service. The code, the
-configuration and the tests in the repository are the source of truth. These
-documents describe them and must be kept in step with them.
+GridWise is a FastAPI service for the BUP CSE Fest 2026 preliminary round. It plans one 24-hour campus energy
+schedule (grid, rooftop solar and battery) from a forecast and up to three free-text operator notes. A Google
+Gemini model reads the notes, and the schedule is solved as a linear program with PuLP and CBC.
 
-Reconstructed from the code on 2026-12-05 (docs-as-code set).
+## The five pillars
 
-## What is in this folder
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code, deployment | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-| Folder or file | Holds |
-|----------------|-------|
-| [architecture/](architecture/README.md) | arc42 architecture documentation, one file per section (12 sections). Start with the [arc42 index](architecture/README.md). |
-| [adr/](adr/README.md) | Architecture Decision Records. Each file records one significant decision, its context and its consequences. The [ADR index](adr/README.md) lists them all. |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix. Maps each functional (FR) and non-functional (NFR) requirement to its design, its code and its tests. |
+## Where to start
 
-The top-level [README.md](../README.md) of the repository is the user-facing guide:
-quickstart, API reference, configuration and deployment steps.
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and the [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) and [C4 deployment](03-c4-model/05-deployment.md) |
 
-## Docs as code
+The top-level [README](../README.md) of the repository is the user-facing guide: quickstart, API reference,
+configuration and deployment steps.
 
-These rules apply to every change in this repository.
+## Status
 
-1. **Docs live in the repo, next to the code.** They are plain Markdown files under `docs/`.
-2. **Diagrams are Mermaid.** Diagrams are written as Mermaid code blocks so that GitHub renders them. Do not add image files for diagrams that Mermaid can draw.
-3. **Docs change in the same pull request as the code they describe.** A change to an endpoint, a configuration variable, a module boundary or a deployment step updates the matching page in the same pull request.
-4. **New architectural decisions get a new ADR.** Write the next number from the [ADR index](adr/README.md). Use [template.md](adr/template.md).
-5. **Accepted ADRs are never rewritten.** If a decision changes, write a new ADR that supersedes the old one, and change the old status to `superseded by ADR-NNNN`.
-6. **The traceability matrix gets a row for every new requirement.** Give it the next free `FR-` or `NFR-` ID, link its design, name its code and its tests, and set its status.
-7. **No secrets in docs.** Name environment variables, but never write their values.
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `e218254` | Whole repository. Migrated from the 2026-12-05 layout to the five pillars. ADR-0007 added. |
